@@ -73,6 +73,25 @@ public class StudentServeice {
 		}
 		
 	}
+	public ResponseEntity<String> updateStudentDetails(int id,StudentDTO studentDTO) {
+		StudentDetails studentDetails=new StudentDetails();
+		
+		studentDetails.setAge(studentDTO.getAge());
+		studentDetails.setEmailId(studentDTO.getEmailId());
+		studentDetails.setGender(studentDTO.getGender());
+		studentDetails.setMobileNumber(studentDTO.getMobileNumber());
+		studentDetails.setStudentName(studentDTO.getStudentName());
+		
+		if(dao.updateStudentDetals(id,studentDetails)==null)
+		{
+			return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Student id is not found in the db");
+		}
+		else
+		{
+			return ResponseEntity.status(HttpStatus.OK).body("details updated sucessfully");
+			
+		}
+	}
 	
 	
 
